@@ -1,0 +1,33 @@
+---
+description: Core project rules for this greenfield agency application. Figma is the source of truth. Governs layout, tokens, components, and TypeScript standards.
+globs:
+alwaysApply: true
+---
+
+# Agency Project Rules
+
+## Project Type
+Greenfield client application. No legacy code. Figma is the source of truth.
+
+## Do
+- Match Figma exports exactly — reproduce every visual element as specified.
+- Reference all colors via tokens in /styles/tokens.css.
+- Use Flexbox or CSS Grid for all layout.
+- Pass all text content as props — no hardcoded strings inside components.
+- Use TypeScript strict mode with explicit prop types.
+- Use the figma-importer subagent for all Figma-to-code tasks.
+
+## Don't
+- Add or interpret UI elements not present in the Figma design.
+- Use raw hex color values — always map to a token.
+- Use floats or absolute/fixed positioning for page layout.
+- Allow horizontal scroll at any viewport width — treat it as a bug.
+- Use inline styles for layout or visual properties.
+- Use the `any` type in TypeScript.
+
+## File Locations
+- Primitive components: /components/base/
+- Composed sections: /components/ui/
+- Pages: /client/pages/ (React Router SPA)
+- Design tokens: /styles/tokens.css
+- Pre-built UI library: /client/components/ui/

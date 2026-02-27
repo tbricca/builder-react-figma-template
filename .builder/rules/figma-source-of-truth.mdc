@@ -1,0 +1,36 @@
+---
+description: Figma is the single source of truth for all visual design. These rules govern how Figma exports are translated into code.
+globs:
+alwaysApply: true
+---
+
+# Figma as Source of Truth
+
+The Figma design exported via Smart Export is the definitive specification
+for all visual decisions. Apply these rules on every implementation task.
+
+## Fidelity Rules
+- Reproduce the Figma design y. Do not add, remove, or reinterpret
+  visual elements not present in the export.
+- Preserve exact spacing values from the Figma export HTML. Do not normalize
+  or round values to "cleaner" numbers without flagging it.
+- Use exact font sizes, weights, and line-heights from the design.
+  Do not substitute Tailwind defaults if they differ from Figma values.
+- Map every color in the export to the nearest token in /styles/tokens.css.
+  If a matching token does not exist, create one before using a raw hex value.
+
+## What You Must NOT Do
+- Do not add UI elements, sections, icons, or components not in the Figma export.
+- Do not apply unsolicited component defaults (e.g. Tailwind focus rings, default
+  button shadows, default form borders) that do not appear in the design.
+- Do not reorder or restructure sections relative to how they appear in Figma.
+- Do not guess at responsive behavior. If only a desktop frame is provided,
+  implement desktop only and flag that a mobile Figma frame is needed before
+  adding responsive styles.
+
+## When There Is Ambiguity
+- If a Figma value is unclear, ask before implementing. Do not guess.
+- If a Figma spacing value does not land on the 4px grid, flag it as a
+  possible design inconsistency before implementing.
+- If multiple Figma frames are provided, use the frame names to infer
+  the intended breakpoint (e.g. "Desktop – 1440" vs "Mobile – 375").

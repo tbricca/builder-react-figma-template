@@ -1,0 +1,35 @@
+---
+description: Code quality and consistency standards. Applied when writing or reviewing any component or page file.
+globs:
+alwaysApply: false
+---
+
+# Code Quality Standards
+
+## TypeScript
+- Use TypeScript strict mode. No use of `any` type.
+- All component props must have explicit interface definitions.
+- Prefer `type` for props, `interface` for extensible data shapes.
+
+## Imports
+- Use absolute imports from the project root (configured via tsconfig paths).
+  Example: `import { Button } from '@/components/base'` not `../../components/base`.
+- Group imports: (1) React/Next, (2) third-party, (3) internal components,
+  (4) types/utilities. Separate groups with a blank line.
+
+## Accessibility
+- All interactive elemen (buttons, links, inputs) must have accessible labels.
+- Images require meaningful `alt` text. Decorative images use `alt=""`.
+- Ensure keyboard focus states are visible. Do not use `outline: none`
+  without providing an equivalent custom focus indicator.
+
+## Performance
+- Never import an entire library when a named import works.
+  Use `import { X } from 'library'` not `import library from 'library'`.
+- Images must use Next.js `<Image />` component, not raw `<img>` tags.
+- Never block the main thread in component render. Move expensive computation
+  to `useMemo` or server components.
+
+## Testing
+- Add or update tests for any logic-bearing utility functions you write.
+- Component tests live alongside the component: `Button.test.tsx`.

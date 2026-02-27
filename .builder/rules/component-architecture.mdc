@@ -1,0 +1,38 @@
+---
+description: Rules for how components are structured, named, exported, and reused across the project.
+globs:
+alwaysApply: true
+---
+
+# Component Architecture
+
+## Structure
+- Any UI pattern that appears more than once must become a reusable component.
+  Do not copy-paste markup across files.
+- Primitive components (Button, Input, Card, Badge, Avatar) live in /components/base/.
+- Composed page sections (HeroSection, NavBar, Footer, ProductGrid) live in /components/ui/.
+- Co-locate component styles with the component file when not using Tailwind.
+  Do not create global CSS for component-specific styles.
+
+## Props
+- Implement all visual variants shown in Figma (e.g. primary, secondary, ghost
+  button states) as typed TypeScript props — not separate component files.
+- Never hardcode copy or content strings inside a component. Accept all
+  text content as props so it can be driven from a page or CMS layer.
+- All props must be typed with a TypeScript interface or type alias.
+
+## Exports
+- Export every component from an `index.ts` barrel file in its directory.
+- Use named exports, not default exports, for all components.
+
+## No Inline Styles
+- Never use the `style` attribute for layout or visual properties.
+  All styling goes through Tailwind utility classes or CSS custom properties.
+- Exception: a single CSS variable assigned dynamically via JS may use an
+  inline style for that one property only (e.g. `style={{ '--progress': value }}`).
+
+## No Magic Numbers
+- Never hardcode spacing, color, font-size, or border-radius values outside
+  of Tailwind classes or /styles/tokens.css.
+- If a design value has no matching Tailwind class and no existing token,
+  create a token in /styles/tokens.css before using an arbitrary value.

@@ -1,0 +1,45 @@
+---
+description: Responsive layout rules — breakpoints, containers, overflow prevention, and layout system conventions.
+globs:
+alwaysApply: true
+---
+
+# Responsive Layout Standards
+
+## Breakpoints
+Use these breakpoints consistently. Do not introduce custom values.
+- Mobile:   < 768px    (Tailwind `sm`)
+- Tablet:   768–1024px (Tailwind `md`)
+- Desktop:  > 1024px   (Tailwind `lg`)
+- Wide:     > 1280px   (Tailwind `xl`) — used only for max-width containers
+
+## Page Container
+- Wrap all page content in a max-width container.
+- Max content width: 1280px, horizontally centeizontal padding: `px-4` (mobile), `px-6` (tablet), `px-8` (desktop).
+- Never allow content to span full viewport width on desktop without
+  an explicit max-width constraint.
+
+## Layout System
+- Use Flexbox or CSS Grid for all layout. Never use float.
+- Never use `position: absolute` or `position: fixed` for page layout.
+  Reserve positioning only for overlays, tooltips, or elements the Figma
+  design explicitly shows as positioned (e.g. sticky nav, modal).
+- Apply `min-width: 0` to flex children that contain text to prevent
+  text overflow in flex containers.
+
+## Overflow Prevention — Critical
+- Horizontal scroll on the body or any section is never acceptable.
+  If it appears, treat it as a bug and fix it before completing the task.
+- Never use fixed widths on elements that contain dynamic text.
+- Do not use `overflow: hidden` on a container as a shortcut to hide overflow.
+  If content overflows, fix the root cause (constrain width, apply wrapping).
+- Images must always have width/height constraints and `ject-fit`.
+  Never allow an image to overflow its container or stretch to a wrong ratio.
+
+## Text Wrapping
+- Never use `white-space: nowrap` unless the Figma design explicitly shows
+  single-line truncated text with an ellipsis.
+- For truncated text, use `-webkit-line-clamp` with the number of lines
+  shown in the Figma design. Always pair with `overflow: hidden`.
+- Apply `overflow-wrap: break-word` to any container holding
+  user-generated or CMS-sourced content.
